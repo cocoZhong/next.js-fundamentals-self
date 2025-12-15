@@ -3,7 +3,7 @@ import { getSession } from './auth'
 import { eq } from 'drizzle-orm'
 import { issues, users } from '@/db/schema'
 import { mockDelay } from './utils'
-import { unstable_cacheTag as cacheTag } from 'next/cache'
+// import { unstable_cacheTag as cacheTag } from 'next/cache'
 import { cache } from 'react'
 export const getCurrentUser = cache(async () => {
   console.log('get current user...')
@@ -32,8 +32,6 @@ export const getUserByEmail = async (email: string) => {
   }
 }
 export async function getIssues() {
-  'use cache'
-  cacheTag('issues')
   await mockDelay(1000)
   console.log('fetching issues...')
   try {
